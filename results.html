@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resultados - Bingo da Matemática</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container results">
+    <h1>📋 Resultados do Bingo</h1>
+    <table class="tabela">
+      <thead>
+        <tr><th>Operação</th><th>Resultado (número)</th></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <div class="results-buttons">
+      <button id="imprimir">🖨️ Imprimir</button>
+      <button onclick="window.close()">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    const tbody = document.getElementById('tbody');
+    const dados = JSON.parse(localStorage.getItem('bingo_sorteios') || '[]');
+
+    if (dados.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="2">Nenhum sorteio encontrado.</td></tr>';
+    } else {
+      dados.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${item.operacao}</td><td style="text-align:center">${item.resultado}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('imprimir').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
